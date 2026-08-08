@@ -48,7 +48,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate,
         window.setFrameAutosaveName(Self.frameAutosaveName)
     }
 
-    private static let frameAutosaveName = "SlateDocumentWindow"
+    private static let frameAutosaveName = "FoolscapDocumentWindow"
 
     func attach(document: ScreenplayDocument) {
         document.textView = screenplayTextView
@@ -128,7 +128,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate,
         helpButton = NSButton(title: "?", target: self, action: #selector(showHelpWindow(_:)))
         helpButton.translatesAutoresizingMaskIntoConstraints = false
         helpButton.bezelStyle = .helpButton
-        helpButton.toolTip = "Getting started, every shortcut, and what Slate formats for you."
+        helpButton.toolTip = "Getting started, every shortcut, and what Foolscap formats for you."
 
         statusBar.addSubview(elementPopUp)
         statusBar.addSubview(hintLabel)

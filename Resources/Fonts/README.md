@@ -6,14 +6,14 @@ with macOS automatically at launch, via `ATSApplicationFontsPath` in
 
 ## Courier Prime
 
-Slate looks for these typefaces in order, and uses the first one it finds:
+Foolscap looks for these typefaces in order, and uses the first one it finds:
 
 1. Courier Prime
 2. Courier Final Draft
 3. Courier New
 4. Courier
 
-Courier New ships with macOS, so Slate works without any of this. But its
+Courier New ships with macOS, so Foolscap works without any of this. But its
 metrics differ slightly from Courier Prime, which means the same script can
 paginate differently on two machines — a problem for a tool whose whole promise
 is that one page is roughly one minute of screen time.

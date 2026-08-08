@@ -12,7 +12,7 @@ final class HelpWindowController: NSWindowController {
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false)
-        window.title = "Slate Help"
+        window.title = "Foolscap Help"
         window.isReleasedWhenClosed = false
         super.init(window: window)
         buildContent()
@@ -98,14 +98,14 @@ final class HelpWindowController: NSWindowController {
     static func referenceText() -> NSAttributedString {
         let text = NSMutableAttributedString()
 
-        text.append(NSAttributedString(string: "Slate\n", attributes: [
+        text.append(NSAttributedString(string: "Foolscap\n", attributes: [
             .font: NSFont.systemFont(ofSize: 24, weight: .bold),
             .foregroundColor: NSColor.labelColor,
         ]))
         text.append(body("A screenplay editor that handles the formatting so you can watch the scene instead of the margins. Your work is saved as Fountain, a plain-text format that opens in Final Draft, Highland, WriterDuet and Celtx, so nothing you write is trapped in here."))
 
         text.append(title("Getting started"))
-        text.append(body("Type a slug line first — begin with INT. or EXT. and Slate recognises it and sets it in bold caps. Press Return and you are in action. Press Tab to reach a character cue, type the name, press Return, and you are in dialogue. That loop covers most of a screenplay."))
+        text.append(body("Type a slug line first — begin with INT. or EXT. and Foolscap recognises it and sets it in bold caps. Press Return and you are in action. Press Tab to reach a character cue, type the name, press Return, and you are in dialogue. That loop covers most of a screenplay."))
         text.append(body("The pop-up at the bottom left always names the element you are in, and changes it if you pick from it."))
 
         text.append(title("Elements"))
@@ -128,7 +128,7 @@ final class HelpWindowController: NSWindowController {
         text.append(row("Command-P", "Print"))
         text.append(row("Command-/", "Open this window"))
 
-        text.append(title("What Slate does on its own"))
+        text.append(title("What Foolscap does on its own"))
         text.append(row("INT. / EXT.", "Typing either at the start of an action line makes it a scene heading."))
         text.append(row("Capitals", "Scene headings, character cues and transitions are always capitalised."))
         text.append(row("Brackets", "Switching to a parenthetical inserts ( ) and puts the caret inside. Leave it empty and it removes itself."))
@@ -138,7 +138,7 @@ final class HelpWindowController: NSWindowController {
 
         text.append(title("Dual dialogue"))
         text.append(body("Two people talking over each other, printed side by side. Write both speeches one after the other in the normal way, put the caret in the second one, and press Control-D. The pair moves into two columns. Control-D again splits them back apart."))
-        text.append(body("Slate writes this as Fountain's caret marker, so other screenwriting apps read it as dual dialogue too."))
+        text.append(body("Foolscap writes this as Fountain's caret marker, so other screenwriting apps read it as dual dialogue too."))
 
         text.append(title("Scene numbers"))
         text.append(body("Shift-Command-N numbers every scene in order and prints the number in both margins, the way a shooting script does. The numbers are stored in the file as #1#, #2# and so on, and they renumber themselves whenever you add or move a scene."))
@@ -150,7 +150,7 @@ final class HelpWindowController: NSWindowController {
         text.append(body("File ▸ Title Page… holds the title, credit, author, draft date and contact details. It prints as the first page of an exported PDF, and is skipped entirely if you leave it blank."))
 
         text.append(title("Saving and sharing"))
-        text.append(row(".fountain", "Your script. Plain text, readable anywhere, the format Slate saves in."))
+        text.append(row(".fountain", "Your script. Plain text, readable anywhere, the format Foolscap saves in."))
         text.append(row("PDF", "For sending out. Standard spec layout, unnumbered first page, title page in front."))
         text.append(row("Plain text", "An indented copy with no markup, for anyone who just wants to read it."))
 

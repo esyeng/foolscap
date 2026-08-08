@@ -15,7 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Menu
 
     private func buildMenu() -> NSMenu {
-        let appName = "Slate"
+        let appName = "Foolscap"
         let main = NSMenu()
 
         // --- Application ---
@@ -154,11 +154,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // --- Help ---
         let helpItem = NSMenuItem()
         let helpMenu = NSMenu(title: "Help")
-        let helpEntry = helpMenu.addItem(withTitle: "Slate Help",
+        let helpEntry = helpMenu.addItem(withTitle: "Foolscap Help",
                                          action: #selector(showHelp(_:)),
                                          keyEquivalent: "/")
         helpEntry.target = self
-        helpEntry.toolTip = "Getting started, every shortcut, and what Slate formats for you."
+        helpEntry.toolTip = "Getting started, every shortcut, and what Foolscap formats for you."
         helpItem.submenu = helpMenu
         main.addItem(helpItem)
         NSApp.helpMenu = helpMenu

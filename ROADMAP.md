@@ -1,4 +1,4 @@
-# Slate — road to a public open source release
+# Foolscap — road to a public open source release
 
 Target: a repository someone can clone, build, and use as their daily
 screenwriting app, with an install path that does not cost you anything and does
@@ -19,8 +19,8 @@ That gives four options:
 
 | Path | User experience | Cost |
 | --- | --- | --- |
-| **Build from source** | No warning at all. `./build.sh && cp -R build/Slate.app /Applications/` | Free. Needs Xcode Command Line Tools |
-| **Homebrew tap, build from source** | `brew install --HEAD yourname/tap/slate`. No warning | Free |
+| **Build from source** | No warning at all. `./build.sh && cp -R build/Foolscap.app /Applications/` | Free. Needs Xcode Command Line Tools |
+| **Homebrew tap, build from source** | `brew install --HEAD yourname/tap/foolscap`. No warning | Free |
 | **Unsigned zip on GitHub Releases** | "Unidentified developer" — needs right-click ▸ Open, or `xattr -dr com.apple.quarantine` | Free, ugly |
 | **Notarised DMG** | Double-click, done | $99/year Apple Developer Program |
 
@@ -79,7 +79,7 @@ better if you also ship release downloads.
 **Effort:** an hour.
 
 ### 0.3 Bundle Courier Prime
-Slate falls back to Courier New, which has different metrics and is not
+Foolscap falls back to Courier New, which has different metrics and is not
 everywhere. For a tool whose promise is "one page is one minute", pages must be
 identical on every machine. Courier Prime is SIL Open Font Licence — bundle it
 and include the font's licence file in `Resources`, which OFL requires.
@@ -182,7 +182,7 @@ with notes, via Actions. Manual release steps rot immediately.
 **Effort:** half a day.
 
 ### 2.3 Homebrew tap
-A `homebrew-slate` repo with a formula that builds from source. Gives you
+A `homebrew-foolscap` repo with a formula that builds from source. Gives you
 `brew install` and `brew upgrade` with no signing, no quarantine, no Sparkle.
 **Effort:** half a day.
 

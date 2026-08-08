@@ -2,7 +2,7 @@ import AppKit
 
 extension NSAttributedString.Key {
     /// Stores the `ElementType.rawValue` for every character in a paragraph.
-    static let slateElement = NSAttributedString.Key(rawValue: "SlateElementType")
+    static let foolscapElement = NSAttributedString.Key(rawValue: "FoolscapElementType")
 }
 
 /// US letter spec-script geometry, in points (72pt = 1 inch).
@@ -157,7 +157,7 @@ enum ElementType: Int, CaseIterable {
             .font: font,
             .paragraphStyle: atStart ? paragraphStyleAtStart : paragraphStyle,
             .foregroundColor: NSColor.black,
-            .slateElement: rawValue,
+            .foolscapElement: rawValue,
         ]
     }
 }

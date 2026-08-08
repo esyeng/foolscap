@@ -9,7 +9,7 @@ enum DualColumn: Int {
 
 extension NSAttributedString.Key {
     /// Stores the `DualColumn.rawValue` for every character in a paragraph.
-    static let slateDual = NSAttributedString.Key(rawValue: "SlateDualColumn")
+    static let foolscapDual = NSAttributedString.Key(rawValue: "FoolscapDualColumn")
 }
 
 /// Turns script elements into styled text. The editor and the PDF exporter both
@@ -69,15 +69,15 @@ enum ScriptRenderer {
                            atStart: Bool = false) -> [NSAttributedString.Key: Any] {
         guard dual != .none, let block else {
             var plain = type.attributes(atStart: atStart)
-            plain[.slateDual] = DualColumn.none.rawValue
+            plain[.foolscapDual] = DualColumn.none.rawValue
             return plain
         }
         return [
             .font: type.font,
             .paragraphStyle: dualParagraphStyle(for: type, block: block),
             .foregroundColor: NSColor.black,
-            .slateElement: type.rawValue,
-            .slateDual: dual.rawValue,
+            .foolscapElement: type.rawValue,
+            .foolscapDual: dual.rawValue,
         ]
     }
 

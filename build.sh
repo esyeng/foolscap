@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Slate.app. Run ./build.sh from anywhere.
+# Builds Foolscap.app. Run ./build.sh from anywhere.
 #
 #   ./build.sh              universal binary (Apple silicon + Intel)
 #   ./build.sh --native     this machine's architecture only, for a faster loop
@@ -8,7 +8,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-APP_NAME="Slate"
+APP_NAME="Foolscap"
 BUILD_DIR="build"
 APP="$BUILD_DIR/$APP_NAME.app"
 DEPLOYMENT_TARGET="14.0"
@@ -16,7 +16,7 @@ DEPLOYMENT_TARGET="14.0"
 NATIVE_ONLY=false
 [ "${1:-}" = "--native" ] && NATIVE_ONLY=true
 
-SWIFT_FLAGS=(-O -swift-version 5 -module-name Slate -framework AppKit -framework PDFKit)
+SWIFT_FLAGS=(-O -swift-version 5 -module-name Foolscap -framework AppKit -framework PDFKit)
 
 echo "==> Cleaning"
 rm -rf "$APP"
@@ -72,7 +72,7 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
 # Any fonts in Resources/Fonts are bundled and registered automatically by
-# macOS, via ATSApplicationFontsPath in Info.plist. Slate prefers Courier
+# macOS, via ATSApplicationFontsPath in Info.plist. Foolscap prefers Courier
 # Prime and falls back to Courier New when it is absent.
 shopt -s nullglob
 FONTS=(Resources/Fonts/*.ttf Resources/Fonts/*.otf Resources/Fonts/*.ttc)

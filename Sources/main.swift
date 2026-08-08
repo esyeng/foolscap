@@ -1,7 +1,7 @@
 import AppKit
 
 // A headless check of the parts that do not need a window: Fountain round
-// tripping, pagination and PDF rendering. Run with `Slate --selftest`.
+// tripping, pagination and PDF rendering. Run with `Foolscap --selftest`.
 func runSelfTest() -> Int32 {
     var failures = 0
 
@@ -92,7 +92,7 @@ func runSelfTest() -> Int32 {
     let document = PDFExport.makePDF(elements: script.elements, titlePage: script.titlePage)
     check(document.pageCount >= 2, "PDF has a title page plus content (\(document.pageCount) pages)")
     let outputURL = URL(fileURLWithPath: NSTemporaryDirectory())
-        .appendingPathComponent("slate-selftest.pdf")
+        .appendingPathComponent("foolscap-selftest.pdf")
     check(document.write(to: outputURL), "PDF written to \(outputURL.path)")
     if let reopened = PDFDocumentReader.text(at: outputURL) {
         check(reopened.contains("MARA"), "rendered PDF contains dialogue text")
@@ -241,7 +241,7 @@ func runSelfTest() -> Int32 {
     FADE OUT.
     """)
     let showcaseURL = URL(fileURLWithPath: NSTemporaryDirectory())
-        .appendingPathComponent("slate-selftest-features.pdf")
+        .appendingPathComponent("foolscap-selftest-features.pdf")
     check(PDFExport.write(elements: showcase.elements, titlePage: TitlePage(),
                           showsSceneNumbers: true, to: showcaseURL),
           "dual dialogue and numbering render to \(showcaseURL.path)")

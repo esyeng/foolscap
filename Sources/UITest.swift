@@ -2,7 +2,7 @@ import AppKit
 
 /// Drives the editor through a short scene using the same code paths as real
 /// typing, checks the elements that come out, and renders the window to a PNG.
-/// Run with `Slate --uitest [output.png]`.
+/// Run with `Foolscap --uitest [output.png]`.
 func runUITest(writingTo path: String?) -> Int32 {
     var failures = 0
     func check(_ condition: Bool, _ description: String) {

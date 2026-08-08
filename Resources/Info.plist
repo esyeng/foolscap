@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Slate</string>
+    <string>Foolscap</string>
     <key>CFBundleDisplayName</key>
-    <string>Slate</string>
+    <string>Foolscap</string>
     <key>CFBundleExecutable</key>
-    <string>Slate</string>
+    <string>Foolscap</string>
     <key>CFBundleIdentifier</key>
-    <string>local.slate.screenwriter</string>
+    <string>dev.esyeng.foolscap</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundlePackageType</key>
@@ -29,7 +29,7 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSHumanReadableCopyright</key>
-    <string>Slate — a lightweight screenplay editor.</string>
+    <string>Foolscap — a lightweight screenplay editor.</string>
 
     <key>CFBundleDocumentTypes</key>
     <array>

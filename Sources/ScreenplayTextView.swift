@@ -71,7 +71,7 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
     func elementType(at location: Int) -> ElementType {
         guard let storage = textStorage, storage.length > 0 else { return typingType ?? .sceneHeading }
         let index = min(max(0, location), storage.length - 1)
-        if let raw = storage.attribute(.slateElement, at: index, effectiveRange: nil) as? Int,
+        if let raw = storage.attribute(.foolscapElement, at: index, effectiveRange: nil) as? Int,
            let type = ElementType(rawValue: raw) {
             return type
         }
@@ -79,16 +79,16 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
     }
 
     private var typingType: ElementType? {
-        guard let raw = typingAttributes[.slateElement] as? Int else { return nil }
+        guard let raw = typingAttributes[.foolscapElement] as? Int else { return nil }
         return ElementType(rawValue: raw)
     }
 
     func dualColumn(at location: Int) -> DualColumn {
         guard let storage = textStorage, storage.length > 0 else {
-            return DualColumn(rawValue: typingAttributes[.slateDual] as? Int ?? 0) ?? .none
+            return DualColumn(rawValue: typingAttributes[.foolscapDual] as? Int ?? 0) ?? .none
         }
         let index = min(max(0, location), storage.length - 1)
-        let raw = storage.attribute(.slateDual, at: index, effectiveRange: nil) as? Int ?? 0
+        let raw = storage.attribute(.foolscapDual, at: index, effectiveRange: nil) as? Int ?? 0
         return DualColumn(rawValue: raw) ?? .none
     }
 
@@ -96,7 +96,7 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
     var currentDualColumn: DualColumn {
         let paragraph = currentParagraphRange
         if paragraph.length == 0 {
-            return DualColumn(rawValue: typingAttributes[.slateDual] as? Int ?? 0) ?? .none
+            return DualColumn(rawValue: typingAttributes[.foolscapDual] as? Int ?? 0) ?? .none
         }
         return dualColumn(at: paragraph.location)
     }
@@ -360,7 +360,7 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
             while location < NSMaxRange(group) {
                 let paragraph = text.paragraphRange(for: NSRange(location: location, length: 0))
                 guard paragraph.length > 0 else { break }
-                storage.addAttribute(.slateDual, value: DualColumn.none.rawValue, range: paragraph)
+                storage.addAttribute(.foolscapDual, value: DualColumn.none.rawValue, range: paragraph)
                 location = NSMaxRange(paragraph)
             }
             storage.endEditing()
@@ -381,8 +381,8 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
         let rightBlock = dialogueBlockRange(startingAtCue: rightCue)
 
         storage.beginEditing()
-        storage.addAttribute(.slateDual, value: DualColumn.left.rawValue, range: leftBlock)
-        storage.addAttribute(.slateDual, value: DualColumn.right.rawValue, range: rightBlock)
+        storage.addAttribute(.foolscapDual, value: DualColumn.left.rawValue, range: leftBlock)
+        storage.addAttribute(.foolscapDual, value: DualColumn.right.rawValue, range: rightBlock)
         storage.endEditing()
 
         isRestyling = true
@@ -754,7 +754,7 @@ final class ScreenplayTextView: NSTextView, NSTextStorageDelegate {
 
         let lines = [
             "",
-            "Start typing a slug line and Slate formats it for you.",
+            "Start typing a slug line and Foolscap formats it for you.",
             "",
             "Tab            change the element type",
             "Return         start the element that usually comes next",
