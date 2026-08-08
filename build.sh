@@ -74,10 +74,15 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # Any fonts in Resources/Fonts are bundled and registered automatically by
 # macOS, via ATSApplicationFontsPath in Info.plist. Slate prefers Courier
 # Prime and falls back to Courier New when it is absent.
-if compgen -G "Resources/Fonts/*" > /dev/null; then
+shopt -s nullglob
+FONTS=(Resources/Fonts/*.ttf Resources/Fonts/*.otf Resources/Fonts/*.ttc)
+shopt -u nullglob
+if [ ${#FONTS[@]} -gt 0 ]; then
     mkdir -p "$APP/Contents/Resources/Fonts"
-    cp Resources/Fonts/* "$APP/Contents/Resources/Fonts/"
-    echo "    bundled $(ls Resources/Fonts | grep -ci '\.ttf$\|\.otf$') font file(s)"
+    cp "${FONTS[@]}" "$APP/Contents/Resources/Fonts/"
+    # The OFL requires its licence to travel with the font.
+    [ -f Resources/Fonts/OFL.txt ] && cp Resources/Fonts/OFL.txt "$APP/Contents/Resources/Fonts/"
+    echo "    bundled ${#FONTS[@]} font file(s)"
 else
     echo "    no bundled font: pages will use Courier New (see Resources/Fonts/README.md)"
 fi
